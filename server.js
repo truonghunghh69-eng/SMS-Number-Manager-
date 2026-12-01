@@ -6,8 +6,8 @@ const express = require('express')
 const { Server } = require('socket.io')
 const os = require('node:os')
 
-const SMSCODE_TOKEN = '9e655aadf698cae85c85fd9e6a289d8ec1a9b37cfc2a205e5388d8577479a872'
-const GRIZZLY_API_KEY = 'd30c8c0606fa00b5255456f5882b07ad'
+const SMSCODE_TOKEN = 'd18c35cd479f1dcfe1656a0b3a28132dc097467f7f17320897d15ee1b0e0649b'
+const GRIZZLY_API_KEY = '180c1faf768c7dc293f156d60e062dd6'
 const GRIZZLY_BASE_URL = 'https://api.grizzlysms.com/stubs/handler_api.php'
 const DEFAULT_UPSTREAM = 'https://api.smscode.gg/v2'
 const MAX_BODY_BYTES = 65536
