@@ -352,13 +352,13 @@ async function handleGrizzly(request, response, url, config) {
   if (pathname === '/api/grizzly/catalog' && request.method === 'GET') {
     rejectUnknownQuery(url.searchParams, new Set())
     const service = await findGrizzlyTikTokService(config)
-    return sendJson(response, 200, { success: true, data: { service, country: 12, countryName: 'USA (virtual)', prices: [0.015, 0.025] } })
+    return sendJson(response, 200, { success: true, data: { service, country: 12, countryName: 'USA (virtual)', prices:[0.015, 0.025, 0.030, 0.045] } })
   }
   if (pathname === '/api/grizzly/orders/create' && request.method === 'POST') {
     rejectUnknownQuery(url.searchParams, new Set())
     const body = await readJsonBody(request)
-    if (!body || typeof body !== 'object' || Array.isArray(body) || ![0.015, 0.025].includes(Number(body.maxPrice))) {
-      throw new HttpError(400, 'VALIDATION_ERROR', 'maxPrice chỉ được là 0.015 hoặc 0.025.')
+    if (!body || typeof body !== 'object' || Array.isArray(body) || ![0.015, 0.025, 0.030, 0.045].includes(Number(body.maxPrice))) {
+      throw new HttpError(400, 'VALIDATION_ERROR', 'maxPrice chỉ được là 0.015, 0.025, 0.030 hoặc 0.045.')
     }
     const service = await findGrizzlyTikTokService(config)
     const data = await grizzlyRequest({ action: 'getNumberV2', service, country: 12, maxPrice: Number(body.maxPrice) }, config)
