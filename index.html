@@ -1093,7 +1093,7 @@
             const catalogResponse = await fetch('/api/grizzly/catalog')
             const catalogPayload = await catalogResponse.json()
             if (!catalogResponse.ok || !catalogPayload.success) throw new Error(catalogPayload.error?.message || 'Không tải được danh mục GrizzlySMS.')
-            for (const priceCap of [0.015, 0.025]) {
+          for (const priceCap of [0.015, 0.025, 0.030, 0.045]) {
               const option = document.createElement('div')
               option.className = 'product-option' + (priceCap === 0.015 ? ' selected' : '')
               option.dataset.maxPrice = String(priceCap)
@@ -1107,8 +1107,8 @@
               option.addEventListener('click', () => {
                 productOptions.querySelectorAll('.product-option').forEach(item => item.classList.remove('selected'))
                 option.classList.add('selected')
-                PRODUCT_ID = priceCap === 0.015 ? 15 : 25
-                selectedGrizzlyMaxPrice = priceCap
+              PRODUCT_ID = Math.round(priceCap * 1000)
+              selectedGrizzlyMaxPrice = priceCap
                 broadcastSharedSettings()
               })
               productOptions.appendChild(option)
@@ -1396,9 +1396,9 @@
 
           if (activeProvider === 'grizzly') {
             selectedCallingCode = '1'
-            if ([0.015, 0.025].includes(Number(settings.maxPrice))) {
-              selectedGrizzlyMaxPrice = Number(settings.maxPrice)
-              PRODUCT_ID = selectedGrizzlyMaxPrice === 0.015 ? 15 : 25
+            if ([0.015, 0.025, 0.030, 0.045].includes(Number(settings.maxPrice))) {
+            selectedGrizzlyMaxPrice = Number(settings.maxPrice)
+              PRODUCT_ID = Math.round(selectedGrizzlyMaxPrice * 1000)
               productOptions.querySelectorAll('.product-option').forEach(option => {
                 option.classList.toggle('selected', Number(option.dataset.maxPrice) === selectedGrizzlyMaxPrice)
               })
